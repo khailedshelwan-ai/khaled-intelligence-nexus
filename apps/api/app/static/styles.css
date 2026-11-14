@@ -1,0 +1,37 @@
+:root{--bg:#0b1020;--panel:#121a30;--panel2:#18223d;--line:#24314f;--txt:#dfe6f5;--muted:#8d9bbb;--acc:#4ea1ff;--ok:#2ecc71;--warn:#f5a623;--bad:#ff5c6c;--hyp:#b48cff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:14px/1.5 "Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+a{color:var(--acc)}.muted{color:var(--muted)}
+.topbar{position:fixed;inset:0 0 auto 0;height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0e1529;border-bottom:1px solid var(--line);z-index:10}
+.brand{font-weight:700;letter-spacing:.06em;white-space:nowrap}.logo{color:var(--acc)}
+.topbar select,.topbar input{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-width:0}
+#invSelect{max-width:280px;flex:1}#tokenInput{width:170px}
+button{background:var(--acc);color:#04122b;border:0;border-radius:6px;padding:7px 12px;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}button.icon{display:none;background:transparent;color:var(--txt);font-size:20px}
+button:disabled{opacity:.5;cursor:wait}
+.sidebar{position:fixed;top:54px;bottom:0;inset-inline-start:0;width:230px;background:var(--panel);border-inline-end:1px solid var(--line);overflow:auto;padding:8px 0}
+.sidebar a{display:block;padding:9px 18px;color:var(--txt);text-decoration:none;border-inline-start:3px solid transparent;cursor:pointer}
+.sidebar a:hover{background:var(--panel2)}.sidebar a.active{background:var(--panel2);border-inline-start-color:var(--acc);color:#fff}
+main{margin-top:54px;margin-inline-start:230px;padding:20px 24px}
+h1{font-size:20px;margin:0 0 14px}h2{font-size:16px;margin:18px 0 8px;color:#bcd3ff}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-size:26px;font-weight:700}.kpi .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.two{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+table{width:100%;border-collapse:collapse}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:12px}
+tr.click{cursor:pointer}tr.click:hover{background:var(--panel2)}
+.badge{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:700;border:1px solid currentColor;white-space:nowrap}
+.verified_fact,.succeeded,.passed,.completed,.corroborated{color:var(--ok)}.reported_claim,.running,.pending,.single_source{color:var(--warn)}
+.contested,.failed,.blocked,.needs_review,.high{color:var(--bad)}.hypothesis,.assessment,.co_occurrence_only{color:var(--hyp)}.awaiting_approval{color:var(--acc)}
+form .row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}form label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:220px;color:var(--muted);font-size:12px}
+input,textarea,select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
+textarea{min-height:60px}.chk{flex-direction:row!important;align-items:center;min-width:auto!important}
+#graph,#map{height:620px;border:1px solid var(--line);border-radius:10px;background:#0a0f1e}
+.excerpt{border-inline-start:3px solid var(--line);padding:4px 10px;margin:6px 0;color:#c9d4ea;unicode-bidi:plaintext}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#toast{position:fixed;bottom:18px;inset-inline-end:18px;background:var(--panel2);border:1px solid var(--line);padding:10px 14px;border-radius:8px;display:none;max-width:420px;z-index:20}
+.bar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc)}
+.risk-cell{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-weight:700;color:#06101f}
+pre{white-space:pre-wrap;background:var(--panel2);padding:10px;border-radius:8px;max-height:420px;overflow:auto}
+td,li,p,.card{unicode-bidi:plaintext}
+@media (max-width:900px){button.icon{display:block}.sidebar{transform:translateX(-100%);transition:.2s;z-index:9}[dir=rtl] .sidebar{transform:translateX(100%)}
+.sidebar.open{transform:none!important}main{margin-inline-start:0;padding:14px}.two{grid-template-columns:1fr}#tokenInput,#whoami,.brand span[data-i18n]{display:none}}

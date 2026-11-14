@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHALED Strategic OSINT</title>
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="menuBtn" class="icon" aria-label="Menu">☰</button>
+  <div class="brand"><span class="logo">◆</span> <span data-i18n="brand">KHALED STRATEGIC OSINT</span></div>
+  <select id="invSelect" aria-label="Active investigation"></select>
+  <button id="langBtn" class="ghost">العربية</button>
+  <input id="tokenInput" type="password" placeholder="API token" aria-label="API token">
+  <button id="tokenBtn" class="ghost" data-i18n="connect">Connect</button>
+  <span id="whoami" class="muted"></span>
+</header>
+<nav id="sidebar" class="sidebar" aria-label="Sections">
+  <a data-view="dashboard" data-i18n="nav_dashboard">Executive Dashboard</a>
+  <a data-view="new" data-i18n="nav_new">New Investigation</a>
+  <a data-view="projects" data-i18n="nav_projects">Research Projects</a>
+  <a data-view="agents" data-i18n="nav_agents">Agent Activity Monitor</a>
+  <a data-view="map" data-i18n="nav_map">Global Intelligence Map</a>
+  <a data-view="entities" data-i18n="nav_entities">Entity Profiles</a>
+  <a data-view="graph" data-i18n="nav_graph">Network Graph</a>
+  <a data-view="timeline" data-i18n="nav_timeline">Event Timeline</a>
+  <a data-view="narratives" data-i18n="nav_narratives">Narrative Intelligence</a>
+  <a data-view="evidence" data-i18n="nav_evidence">Evidence &amp; Sources</a>
+  <a data-view="risk" data-i18n="nav_risk">Strategic Risk</a>
+  <a data-view="reports" data-i18n="nav_reports">Intelligence Reports</a>
+  <a data-view="kb" data-i18n="nav_kb">Knowledge Base</a>
+  <a data-view="settings" data-i18n="nav_settings">Settings &amp; Integrations</a>
+</nav>
+<main id="main" tabindex="-1"><div id="view"></div></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/vendor/vis-network.min.js"></script>
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

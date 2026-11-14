@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.local
+apps/api/data/
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+*.log
+.DS_Store
+next-env.d.ts
+!apps/web/next-env.d.ts

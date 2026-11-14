@@ -1,13 +1,7 @@
 # MVP baseline import
 
-`mvp-baseline.tgz.b64` is a base64-encoded tar.gz of the verified v0.1 MVP
-(Khaled Strategic OSINT Platform: FastAPI + SQLite, 11 agents, 55 passing tests).
+The verified v0.1 MVP (Khaled Strategic OSINT Platform: FastAPI + SQLite, 11 agents) is restored as plain files in [`legacy/mvp`](legacy/mvp).
 
-Restore:
+The base64 archive `mvp-baseline.tgz.b64` was removed after that restore. Phase 1 of KHALED INTELLIGENCE NEXUS lives in `apps/api` and `apps/web` and reuses this core rather than replacing it.
 
-```bash
-mkdir -p mvp && base64 -d mvp-baseline.tgz.b64 | tar xz -C mvp
-```
-
-It is reference/baseline code for KHALED INTELLIGENCE NEXUS. Once restored and committed
-as plain files, delete the .b64 archive.
+On this machine the legacy suite was **55 passed**. See [STATUS.md](STATUS.md).
