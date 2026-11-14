@@ -48,6 +48,12 @@ The legacy 55 were run with a temporary `PATH` wrapper because Chrome on this VM
 
 None for local use. A hosted deploy needs the operator's Supabase database URI, JWT secret, Fly app, and Vercel project. Those secrets are not in the repo.
 
+## Follow-up (same day)
+
+- CI on `ffa53a6`: both `api` and `web` jobs succeeded (push and pull_request runs).
+- Arabic UI: dashboard counts, statuses, agent names, collector states, and other chrome go through the i18n layer. The mobile nav is in the page flow, so the Recent list scrolls above it (measured gap about 50px at 390×844).
+- API image `kin-api:phase1` (`sha256:835d3c0c6211`, about 191 MB) built from the root Dockerfile. A container on port 8010 reached `/api/health` with Postgres and pgvector 0.6.0 after `alembic upgrade head`.
+
 ## Next
 
 1. Deploy with [DEPLOY.md](DEPLOY.md) and set `CORS_ORIGINS` to the Vercel origin.

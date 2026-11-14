@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PolarAngleAxis, PolarGrid, Radar as RadarShape, RadarChart, ResponsiveContainer } from "recharts";
 import { api, type Row } from "@/lib/api";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, useLabel } from "@/lib/i18n";
 import { Badge, InvSelect, Notice, Panel, stateTone, useInv } from "./bits";
 
 const COLLECTORS = ["bing_news", "rss", "ddgs", "gdelt", "un_news", "worldbank", "imf", "wikipedia", "sec_edgar", "nominatim"];
 
 export function Dashboard() {
+  const { t } = useI18n();
+  const label = useLabel();
   const [data, setData] = useState<Row | null>(null);
   const [integrations, setIntegrations] = useState<Row[]>([]);
   const [err, setErr] = useState("");
@@ -28,26 +30,26 @@ export function Dashboard() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {Object.entries(counts).map(([k, v]) => (
           <div key={k} className="card p-3">
-            <div className="text-xs text-moss">{k}</div>
+            <div className="text-xs text-moss">{label(k)}</div>
             <div className="text-2xl font-semibold text-gold">{String(v)}</div>
           </div>
         ))}
       </div>
-      <Panel title="Recent">
+      <Panel title={t("recent")}>
         <div className="grid gap-2">
           {recent.map((r) => (
             <Link key={String(r.id)} href={`/investigations/${r.id}`} className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line px-3">
               <span>{String(r.title)}</span>
-              <Badge tone={stateTone(String(r.status))}>{String(r.status)}</Badge>
+              <Badge tone={stateTone(String(r.status))}>{label(String(r.status))}</Badge>
             </Link>
           ))}
           {!recent.length ? <Notice kind="empty" /> : null}
         </div>
       </Panel>
-      <Panel title="Integrations">
+      <Panel title={t("integrations")}>
         <div className="flex flex-wrap gap-2">
           {integrations.map((c) => (
-            <Badge key={String(c.name)} tone={stateTone(String(c.state))}>{String(c.name)} · {String(c.state)}</Badge>
+            <Badge key={String(c.name)} tone={stateTone(String(c.state))}>{label(String(c.name))} · {label(String(c.state))}</Badge>
           ))}
         </div>
       </Panel>
@@ -57,6 +59,7 @@ export function Dashboard() {
 
 export function NewInvestigation() {
   const { t } = useI18n();
+  const label = useLabel();
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [query, setQuery] = useState("");
@@ -94,13 +97,13 @@ export function NewInvestigation() {
         {COLLECTORS.map((c) => (
           <label key={c} className="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm">
             <input type="checkbox" checked={picked.includes(c)} onChange={() => setPicked((cur) => cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c])} />
-            {c}
+            {label(c)}
           </label>
         ))}
       </div>
       <label className="flex min-h-11 items-center gap-2 text-sm">
         <input type="checkbox" checked={gate} onChange={(e) => setGate(e.target.checked)} />
-        require approval before external collection
+        {t("approvalGate")}
       </label>
       {err ? <Notice kind="error" text={err} /> : null}
       <button className="btn" type="submit" disabled={busy}>{busy ? t("loading") : t("create")}</button>
@@ -110,6 +113,7 @@ export function NewInvestigation() {
 
 export function InvestigationLive({ id }: { id: number }) {
   const { t } = useI18n();
+  const label = useLabel();
   const [data, setData] = useState<Row | null>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
@@ -136,11 +140,11 @@ export function InvestigationLive({ id }: { id: number }) {
     <div className="grid gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <h1 className="text-2xl font-semibold">{String(data.title)}</h1>
-        <Badge tone={stateTone(String(data.status))}>{String(data.status)}</Badge>
+        <Badge tone={stateTone(String(data.status))}>{label(String(data.status))}</Badge>
       </div>
       <p className="text-moss">{String(data.query)}</p>
       <div className="flex flex-wrap gap-2 text-sm">
-        {Object.entries(counts).map(([k, v]) => <Badge key={k}>{k}: {String(v)}</Badge>)}
+        {Object.entries(counts).map(([k, v]) => <Badge key={k}>{label(k)}: {String(v)}</Badge>)}
       </div>
       <div className="flex flex-wrap gap-2">
         <Link className="btn" href="/evidence">{t("evidence")}</Link>
@@ -153,10 +157,10 @@ export function InvestigationLive({ id }: { id: number }) {
           {runs.map((r) => (
             <div key={String(r.agent)} className="flex min-h-11 items-start justify-between gap-3 rounded-xl border border-line px-3 py-2">
               <div>
-                <div className="font-medium">{String(r.agent)}</div>
+                <div className="font-medium">{label(String(r.agent))}</div>
                 <div className="text-xs text-moss">{String(r.summary || r.error || "")}</div>
               </div>
-              <Badge tone={stateTone(String(r.status))}>{String(r.status)}</Badge>
+              <Badge tone={stateTone(String(r.status))}>{label(String(r.status))}</Badge>
             </div>
           ))}
           {!runs.length ? <Notice kind="empty" /> : null}
@@ -167,6 +171,8 @@ export function InvestigationLive({ id }: { id: number }) {
 }
 
 export function EvidenceLedger() {
+  const { t } = useI18n();
+  const label = useLabel();
   const inv = useInv();
   const [rows, setRows] = useState<Row[]>([]);
   const [err, setErr] = useState("");
@@ -180,12 +186,12 @@ export function EvidenceLedger() {
       {err ? <Notice kind="error" text={err} /> : null}
       <div className="hidden md:block card overflow-auto">
         <table>
-          <thead><tr><th>claim</th><th>stance</th><th>origin</th><th>publisher</th><th>excerpt</th></tr></thead>
+          <thead><tr><th>{t("claim")}</th><th>{t("stance")}</th><th>{t("origin")}</th><th>{t("publisher")}</th><th>{t("excerpt")}</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={String(r.id)}>
-                <td>{String(r.claim_key)} <Badge>{String(r.epistemic_label)}</Badge></td>
-                <td>{String(r.stance)}</td>
+                <td>{String(r.claim_key)} <Badge>{label(String(r.epistemic_label))}</Badge></td>
+                <td>{label(String(r.stance))}</td>
                 <td>{String(r.origin_group || "")}</td>
                 <td>{String(r.publisher || "")}</td>
                 <td className="max-w-md">{String(r.excerpt || "").slice(0, 220)}</td>
@@ -197,7 +203,7 @@ export function EvidenceLedger() {
       <div className="grid gap-3 md:hidden">
         {rows.map((r) => (
           <article key={String(r.id)} className="card p-3 text-sm">
-            <div className="mb-1 flex flex-wrap gap-2"><Badge>{String(r.claim_key)}</Badge><Badge tone={r.stance === "contradicts" ? "bad" : "ok"}>{String(r.stance)}</Badge></div>
+            <div className="mb-1 flex flex-wrap gap-2"><Badge>{String(r.claim_key)}</Badge><Badge tone={r.stance === "contradicts" ? "bad" : "ok"}>{label(String(r.stance))}</Badge></div>
             <p>{String(r.excerpt || "").slice(0, 280)}</p>
             <p className="mt-2 text-xs text-moss">{String(r.publisher || "")} · {String(r.origin_group || "")}</p>
           </article>
@@ -209,6 +215,8 @@ export function EvidenceLedger() {
 }
 
 export function Reports() {
+  const { t } = useI18n();
+  const label = useLabel();
   const inv = useInv();
   const [reps, setReps] = useState<Row[]>([]);
   const [html, setHtml] = useState("");
@@ -229,7 +237,7 @@ export function Reports() {
       <div className="grid gap-2">
         {reps.map((r) => (
           <div key={String(r.id)} className="card flex flex-wrap items-center justify-between gap-2 p-3">
-            <div>{String(r.language)} · <Badge tone={stateTone(String(r.qc_status))}>{String(r.qc_status)}</Badge> · published {String(r.published)}</div>
+            <div>{label(String(r.language))} · <Badge tone={stateTone(String(r.qc_status))}>{label(String(r.qc_status))}</Badge> · {t("published")} {Number(r.published) ? t("yes") : t("no")}</div>
             <div className="flex gap-2">
               <button className="btn" type="button" onClick={() => open(Number(r.id), "html")}>HTML</button>
               <button className="btn ghost" type="button" onClick={() => open(Number(r.id), "md")}>MD</button>
@@ -244,6 +252,7 @@ export function Reports() {
 
 export function Approvals() {
   const { t } = useI18n();
+  const label = useLabel();
   const [rows, setRows] = useState<Row[]>([]);
   const [err, setErr] = useState("");
   function load() { api<Row[]>("/api/approvals?status=pending").then(setRows).catch((e: Error) => setErr(e.message)); }
@@ -257,7 +266,7 @@ export function Approvals() {
       {err ? <Notice kind="error" text={err} /> : null}
       {rows.map((r) => (
         <article key={String(r.id)} className="card grid gap-2 p-3">
-          <div className="flex flex-wrap items-center gap-2"><Badge tone="gold">{String(r.action)}</Badge><span>{String(r.title || "")}</span></div>
+          <div className="flex flex-wrap items-center gap-2"><Badge tone="gold">{label(String(r.action))}</Badge><span>{String(r.title || "")}</span></div>
           <p className="text-sm text-moss">{String(r.reason)}</p>
           <div className="flex gap-2">
             <button className="btn" type="button" onClick={() => decide(Number(r.id), "approved")}>{t("approve")}</button>
@@ -271,6 +280,7 @@ export function Approvals() {
 }
 
 export function Integrations() {
+  const label = useLabel();
   const [rows, setRows] = useState<Row[]>([]);
   const [err, setErr] = useState("");
   useEffect(() => { api<{ integrations: Row[] }>("/api/integrations").then((d) => setRows(d.integrations)).catch((e: Error) => setErr(e.message)); }, []);
@@ -280,8 +290,8 @@ export function Integrations() {
       {rows.map((r) => (
         <article key={String(r.name)} className="card p-3">
           <div className="mb-1 flex items-center justify-between gap-2">
-            <h2 className="font-semibold">{String(r.name)}</h2>
-            <Badge tone={stateTone(String(r.state))}>{String(r.state)}</Badge>
+            <h2 className="font-semibold">{label(String(r.name))}</h2>
+            <Badge tone={stateTone(String(r.state))}>{label(String(r.state))}</Badge>
           </div>
           <p className="text-sm text-moss">{String(r.description || r.status || "")}</p>
         </article>
@@ -309,6 +319,8 @@ export function AuditLogs() {
 }
 
 export function Agents() {
+  const { t } = useI18n();
+  const label = useLabel();
   const [agents, setAgents] = useState<Row[]>([]);
   const [err, setErr] = useState("");
   useEffect(() => { api<Row>("/api/settings").then((d) => setAgents((d.agents || []) as Row[])).catch((e: Error) => setErr(e.message)); }, []);
@@ -317,9 +329,9 @@ export function Agents() {
       {err ? <Notice kind="error" text={err} /> : null}
       {agents.map((a) => (
         <article key={String(a.name)} className="card p-3">
-          <h2 className="font-semibold">{String(a.title)}</h2>
+          <h2 className="font-semibold">{label(String(a.name))}</h2>
           <p className="text-sm text-moss">{String(a.responsibility)}</p>
-          <p className="mt-1 text-xs text-gold">{((a.depends_on as string[]) || []).join(" → ") || "start"}</p>
+          <p className="mt-1 text-xs text-gold">{((a.depends_on as string[]) || []).map((d) => label(d)).join(" → ") || t("start")}</p>
         </article>
       ))}
     </div>
@@ -327,6 +339,8 @@ export function Agents() {
 }
 
 export function Entities() {
+  const { t } = useI18n();
+  const label = useLabel();
   const inv = useInv();
   const [rows, setRows] = useState<Row[]>([]);
   useEffect(() => { if (inv.id) api<Row[]>(`/api/investigations/${inv.id}/entities`).then(setRows).catch(() => setRows([])); }, [inv.id]);
@@ -335,8 +349,8 @@ export function Entities() {
       <InvSelect {...inv} />
       {rows.map((r) => (
         <article key={String(r.id)} className="card flex items-center justify-between p-3">
-          <div><div className="font-medium">{String(r.name)}</div><div className="text-xs text-moss">{String(r.type)}</div></div>
-          <Badge>{String(r.docs)} docs</Badge>
+          <div><div className="font-medium">{String(r.name)}</div><div className="text-xs text-moss">{label(String(r.type))}</div></div>
+          <Badge>{String(r.docs)} {t("docs")}</Badge>
         </article>
       ))}
       {!rows.length ? <Notice kind="empty" /> : null}
@@ -368,6 +382,7 @@ export function Narratives() {
 }
 
 export function Radar() {
+  const { t } = useI18n();
   const inv = useInv();
   const [rows, setRows] = useState<Row[]>([]);
   useEffect(() => { if (inv.id) api<Row[]>(`/api/investigations/${inv.id}/findings?kind=risk`).then(setRows).catch(() => setRows([])); }, [inv.id]);
@@ -386,12 +401,13 @@ export function Radar() {
           </ResponsiveContainer>
         </div>
       ) : <Notice kind="empty" />}
-      <p className="text-xs text-moss">Scores reflect how often collected sources discuss a risk. They are not calibrated probabilities.</p>
+      <p className="text-xs text-moss">{t("radarNote")}</p>
     </div>
   );
 }
 
 export function Scenarios() {
+  const { t } = useI18n();
   const inv = useInv();
   const [rows, setRows] = useState<Row[]>([]);
   const [weights, setWeights] = useState<Record<string, number>>({});
@@ -400,7 +416,7 @@ export function Scenarios() {
   return (
     <div className="grid gap-3">
       <InvSelect {...inv} />
-      <p className="text-sm text-moss">Illustrative weights stay in the browser. They do not change stored assessments and are not a probability.</p>
+      <p className="text-sm text-moss">{t("scenarioNote")}</p>
       {rows.map((r) => {
         const w = weights[String(r.id)] ?? 50;
         return (
@@ -408,7 +424,7 @@ export function Scenarios() {
             <div className="font-medium">{String(r.code)} · {String(r.likelihood || "")}</div>
             <p className="text-sm">{String(r.statement)}</p>
             <input className="w-full" type="range" min={0} max={100} value={w} onChange={(e) => setWeights({ ...weights, [String(r.id)]: Number(e.target.value) })} />
-            <div className="text-xs text-gold">{Math.round((w / total) * 100)}% of the illustrative mix</div>
+            <div className="text-xs text-gold">{Math.round((w / total) * 100)}% {t("mixOf")}</div>
           </article>
         );
       })}
@@ -442,8 +458,8 @@ export function Watchlists() {
           <div><div className="font-medium">{String(r.name)}</div><div className="text-sm text-moss">{String(r.query)}</div></div>
           <button className="btn ghost" type="button" onClick={async () => {
             const res = await api<Row>(`/api/watchlists/${r.id}/scan`, { method: "POST" });
-            setMsg(`matched ${res.matched}, new ${res.new_alerts}`);
-          }}>scan</button>
+            setMsg(`${t("matched")} ${res.matched} · ${t("newAlerts")} ${res.new_alerts}`);
+          }}>{t("scan")}</button>
         </article>
       ))}
     </div>

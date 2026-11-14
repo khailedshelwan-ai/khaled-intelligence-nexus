@@ -1,0 +1,10 @@
+.venv
+**/__pycache__
+**/*.pyc
+.git
+apps/web/node_modules
+apps/web/.next
+apps/web/out
+**/.pytest_cache
+*.md
+legacy/mvp/app/static/vendor

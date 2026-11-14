@@ -102,8 +102,8 @@ function Frame({ children }: { children: React.ReactNode }) {
   if (!authed) return <Login />;
 
   return (
-    <div className="md:grid md:grid-cols-[240px_1fr] md:min-h-screen">
-      <aside className="hidden md:flex md:flex-col md:gap-1 md:border-e md:border-line md:bg-panel/80 md:p-4">
+    <div className="flex h-dvh flex-col md:grid md:h-auto md:min-h-screen md:grid-cols-[240px_1fr]">
+      <aside className="hidden md:sticky md:top-0 md:flex md:h-screen md:flex-col md:gap-1 md:overflow-y-auto md:border-e md:border-line md:bg-panel/80 md:p-4">
         <div className="mb-4">
           <div className="text-gold text-xs tracking-[0.25em]">NEXUS</div>
           <div className="text-xl font-semibold">{t("brand")}</div>
@@ -115,8 +115,8 @@ function Frame({ children }: { children: React.ReactNode }) {
           </Link>
         ))}
       </aside>
-      <div className="safe-bottom">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-ink/90 px-4 py-3 backdrop-blur">
+      <div className="flex min-h-0 flex-1 flex-col">
+        <header className="z-20 flex shrink-0 items-center justify-between gap-3 border-b border-line bg-ink/90 px-4 py-3 backdrop-blur md:sticky md:top-0">
           <div>
             <div className="text-xs text-gold tracking-[0.18em]">KHALED</div>
             <div className="font-semibold">{t(NAV.find((n) => n.href !== "/" && (path === n.href || path.startsWith(`${n.href}/`)))?.key || (path === "/" ? "dashboard" : "product"))}</div>
@@ -126,16 +126,18 @@ function Frame({ children }: { children: React.ReactNode }) {
             <button className="btn ghost" type="button" onClick={() => { localStorage.removeItem("kin_token"); setAuthed(false); }}>{t("out")}</button>
           </div>
         </header>
-        <div className="px-4 py-4">{children}</div>
-        <p className="px-4 pb-4 text-xs text-moss">{t("disclaimer")}</p>
+        <div className="min-h-0 flex-1 overflow-y-auto scroll-pb-8 px-4 py-4 pb-8">
+          {children}
+          <p className="mt-4 pb-2 text-xs text-moss">{t("disclaimer")}</p>
+        </div>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-panel/95 pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav className="z-30 flex shrink-0 border-t border-line bg-panel pb-[env(safe-area-inset-bottom)] md:hidden">
         {MOBILE.map((item) => (
-          <Link key={item.href} href={item.href} className={`flex min-h-14 flex-1 items-center justify-center text-xs ${path === item.href ? "text-gold" : "text-moss"}`}>
+          <Link key={item.href} href={item.href} className={`flex min-h-14 flex-1 items-center justify-center px-1 text-center text-[11px] leading-tight ${path === item.href ? "text-gold" : "text-moss"}`}>
             {t(item.key)}
           </Link>
         ))}
-        <button className="min-h-14 flex-1 text-xs text-moss" type="button" onClick={() => setOpen(true)}>{t("more")}</button>
+        <button className="min-h-14 flex-1 px-1 text-center text-[11px] leading-tight text-moss" type="button" onClick={() => setOpen(true)}>{t("more")}</button>
       </nav>
       {open ? (
         <div className="fixed inset-0 z-40 bg-black/70 md:hidden" onClick={() => setOpen(false)}>

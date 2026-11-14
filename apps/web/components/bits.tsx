@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, type Row } from "@/lib/api";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, useLabel } from "@/lib/i18n";
 
 export function useInv() {
   const [list, setList] = useState<Row[]>([]);
@@ -26,12 +26,13 @@ export function useInv() {
 }
 
 export function InvSelect({ list, id, choose }: { list: Row[]; id: number | null; choose: (n: number) => void }) {
+  const label = useLabel();
   if (!list.length) return null;
   return (
     <select dir="ltr" className="field max-w-full md:max-w-md" value={id ?? ""} onChange={(e) => choose(Number(e.target.value))}>
       {list.map((r) => (
         <option key={String(r.id)} value={String(r.id)}>
-          {String(r.title).slice(0, 48)} · {String(r.status)}
+          {String(r.title).slice(0, 48)} · {label(String(r.status))}
         </option>
       ))}
     </select>

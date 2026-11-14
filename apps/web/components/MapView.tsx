@@ -4,9 +4,11 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { api, type Row } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 import { InvSelect, Notice, useInv } from "./bits";
 
 export default function MapView() {
+  const { t } = useI18n();
   const inv = useInv();
   const ref = useRef<HTMLDivElement>(null);
   const [points, setPoints] = useState<Row[]>([]);
@@ -51,7 +53,7 @@ export default function MapView() {
       <InvSelect {...inv} />
       {err ? <Notice kind="error" text={err} /> : null}
       <div ref={ref} className="card h-[70vh] overflow-hidden" />
-      <p className="text-xs text-moss">Locations are gazetteer centroids for orientation. They are not event coordinates.</p>
+      <p className="text-xs text-moss">{t("mapNote")}</p>
     </div>
   );
 }
