@@ -8,6 +8,7 @@ apps/api/data/
 apps/web/node_modules/
 apps/web/.next/
 apps/web/out/
+apps/web/tsconfig.tsbuildinfo
 *.log
 .DS_Store
 next-env.d.ts
