@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0e1412;
+  --panel: #16201c;
+  --line: #2c3b34;
+  --gold: #e0b15a;
+  --text: #e7f0ea;
+  --muted: #93a79a;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+}
+
+body {
+  background-image:
+    linear-gradient(to bottom, rgba(224, 177, 90, 0.05), transparent 180px),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+}
+
+input, select, textarea, button {
+  font: inherit;
+}
+
+input, select, textarea {
+  font-size: 16px;
+}
+
+.card {
+  background: rgba(22, 32, 28, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.btn {
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: var(--gold);
+  color: #1a1408;
+  font-weight: 600;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.field {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0e1412;
+  padding: 0 12px;
+  color: var(--text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: start;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.safe-bottom {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .safe-bottom { padding-bottom: 2rem; }
+}
